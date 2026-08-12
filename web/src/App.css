@@ -1,0 +1,12 @@
+.rowWarn td {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.rowDanger td {
+  background: rgba(239, 68, 68, 0.12);
+}
+
+.badge.danger {
+  background: rgba(239, 68, 68, 0.18);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
