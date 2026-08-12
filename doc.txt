@@ -1,0 +1,200 @@
+📘 MOREL FLEET MAINTENANCE SYSTEM
+Technical Documentation (v1.0)
+🧭 1. Overview
+
+The Morel Fleet Maintenance System is a web-based application designed to manage vehicle maintenance operations within an organization.
+
+It handles the full lifecycle of a repair process:
+
+Vehicle arrival
+Incident creation
+Mechanic assignment
+Parts management
+Repair execution
+Approval workflow
+Notifications (WhatsApp-based)
+🎯 2. Objectives
+Track vehicle repairs in real time
+Improve communication between managers and mechanics
+Reduce downtime through structured workflows
+Provide audit and traceability of all maintenance actions
+Enable automated notifications via WhatsApp bot
+🏗️ 3. System Architecture
+Frontend
+React (Vite)
+Role-based UI (Admin / Manager / Mechanic)
+API communication via apiFetch
+Backend
+PHP (REST API)
+MySQL database
+Token-based authentication (Bearer)
+Notification System
+PHP notification queue (database)
+Node.js WhatsApp bot (Baileys)
+Express server (/notify endpoint)
+👥 4. User Roles
+👨‍💼 Admin
+Full access
+Manage users
+Approve/reject repairs
+View reports
+🧑‍💼 Manager
+Create incidents
+Assign mechanics
+Approve/reject jobs
+Receive alerts (parts, approvals)
+🔧 Mechanic
+View assigned jobs
+Claim unassigned jobs
+Request parts
+Submit repairs for approval
+🔄 5. Workflow
+1. Vehicle Arrival / Incident Creation
+Manager creates an incident
+Optional: assigns a mechanic
+If not assigned → any mechanic can claim
+
+📲 Notification:
+
+Assigned mechanic OR all mechanics notified
+2. Repair Process
+Mechanic starts repair → status = in_progress
+3. Parts Request
+Mechanic requests parts
+
+📲 Notification:
+
+All managers notified
+4. Repair Submission
+Mechanic submits job for approval
+
+📲 Notification:
+
+All managers notified
+5. Approval Process
+✅ Approved
+Status → completed
+Vehicle → available
+Rating applied
+
+📲 Notification:
+
+Mechanic receives approval message
+❌ Rejected
+Status → in_progress
+
+📲 Notification:
+
+Mechanic receives rejection + reason
+🔔 6. Notification System
+Database Table
+
+notifications
+
+Field	Description
+id	Unique ID
+user_id	Linked user
+phone	Phone number
+type	Notification type
+message	Message content
+channel	whatsapp / system
+status	pending / sent / failed
+created_at	Creation time
+sent_at	Sent time
+Flow
+PHP inserts notification → pending
+process_notifications.php reads queue
+Sends to Node.js bot (/notify)
+Bot sends WhatsApp message
+Status updated → sent or failed
+⚙️ 7. Key Features
+✅ Implemented
+Incident creation system
+Mechanic assignment / auto-claim
+Parts request & tracking
+Approval workflow
+Audit logs
+Timeline tracking
+Role-based access control
+WhatsApp notification integration
+Auto notification processing
+Priority system (low → critical)
+🚫 8. Limitations (What it CANNOT do yet)
+❌ No real-time WebSocket updates (uses polling)
+❌ No mobile app (only web)
+❌ No email/SMS fallback (WhatsApp only)
+❌ No file/image upload for incidents
+❌ No inventory stock tracking (parts are not deducted from stock)
+❌ No offline mode
+❌ No advanced reporting dashboards (basic only)
+❌ No push notifications in browser
+❌ No retry queue for failed notifications (basic only)
+⚠️ 9. Known Technical Constraints
+Requires:
+PHP server (XAMPP or similar)
+Node.js running bot server
+CORS must be properly configured
+WhatsApp bot must stay connected
+
+Notifications depend on:
+
+PHP → process_notifications → Node bot → WhatsApp
+🧪 10. How to Run the System
+Backend
+Start Apache & MySQL
+
+Place project in:
+
+/htdocs/fleet
+
+Configure:
+
+config/env.php
+Frontend
+npm install
+npm run dev
+
+Runs on:
+
+http://localhost:5173
+Bot Server
+node index.js
+Enter WhatsApp number
+Pair device
+Server runs on:
+http://localhost:3001
+🔌 11. API Example
+Create Incident
+POST /maintenance/arrival.php
+{
+  "vehicle_id": 1,
+  "mechanic_id": 2,
+  "issue_title": "Engine failure",
+  "issue_description": "Strange noise",
+  "priority": "high"
+}
+🧠 12. Design Decisions
+Notifications are queued (not sent directly)
+Separation of concerns:
+PHP = business logic
+Node = messaging
+Role-based system for control
+Timeline + audit for traceability
+🚀 13. Future Improvements
+🔄 Real-time updates (WebSocket)
+📱 Native Android app
+📊 Advanced analytics dashboard
+📦 Inventory management system
+🔁 Retry mechanism for failed notifications
+📎 File attachments (images, invoices)
+🔔 In-app notification center
+📞 14. Author
+
+Ngoulla Morel
+📞 +237653871607
+
+✅ Conclusion
+
+This system provides a complete maintenance workflow with automation and communication, suitable for small to medium fleet operations.
+
+It is modular, extensible, and ready for future upgrades.

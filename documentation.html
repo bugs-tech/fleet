@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOREL FLEET MAINTENANCE - Documentation</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #333;
+  }
+  header {
+    background: #1e293b;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+  }
+  h1 { margin: 0; }
+  .container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+  }
+  section {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  h2 {
+    border-left: 5px solid #2563eb;
+    padding-left: 10px;
+    color: #1e293b;
+  }
+  ul { line-height: 1.8; }
+  code {
+    background: #eee;
+    padding: 5px;
+    border-radius: 5px;
+  }
+  .tag {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: #fff;
+  }
+  .ok { background: #16a34a; }
+  .no { background: #dc2626; }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🚗 MOREL FLEET MAINTENANCE</h1>
+  <p>System Documentation v1.0</p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>📘 Overview</h2>
+<p>
+The Morel Fleet Maintenance System is a web-based application used to manage vehicle repairs,
+track incidents, assign mechanics, and automate communication through WhatsApp notifications.
+</p>
+</section>
+
+<section>
+<h2>🎯 Objectives</h2>
+<ul>
+<li>Track vehicle maintenance lifecycle</li>
+<li>Improve communication between managers and mechanics</li>
+<li>Reduce downtime</li>
+<li>Provide audit and traceability</li>
+<li>Automate notifications via WhatsApp bot</li>
+</ul>
+</section>
+
+<section>
+<h2>🏗️ System Architecture</h2>
+<ul>
+<li><strong>Frontend:</strong> React (Vite)</li>
+<li><strong>Backend:</strong> PHP API + MySQL</li>
+<li><strong>Notifications:</strong> Node.js WhatsApp Bot (Baileys)</li>
+</ul>
+</section>
+
+<section>
+<h2>👥 User Roles</h2>
+<ul>
+<li><strong>Admin:</strong> Full access, approvals, reports</li>
+<li><strong>Manager:</strong> Create incidents, assign mechanics, approve jobs</li>
+<li><strong>Mechanic:</strong> Execute repairs, request parts, submit jobs</li>
+</ul>
+</section>
+
+<section>
+<h2>🔄 Workflow</h2>
+<ul>
+<li><strong>1. Incident Creation:</strong> Manager creates incident</li>
+<li><strong>2. Assignment:</strong> Assign mechanic or open to all</li>
+<li><strong>3. Repair:</strong> Mechanic works on vehicle</li>
+<li><strong>4. Parts Request:</strong> Mechanic requests parts</li>
+<li><strong>5. Submission:</strong> Job sent for approval</li>
+<li><strong>6. Approval:</strong> Manager approves or rejects</li>
+</ul>
+</section>
+
+<section>
+<h2>🔔 Notification System</h2>
+<p>Notifications are stored in database and processed via WhatsApp bot.</p>
+
+<code>
+notifications(id, user_id, phone, type, message, channel, status, created_at, sent_at)
+</code>
+
+<ul>
+<li>Status: pending → sent → failed</li>
+<li>PHP inserts → Node.js sends → status updates</li>
+</ul>
+</section>
+
+<section>
+<h2>⚙️ Features</h2>
+<ul>
+<li><span class="tag ok">✔</span> Incident creation</li>
+<li><span class="tag ok">✔</span> Mechanic assignment</li>
+<li><span class="tag ok">✔</span> Parts request system</li>
+<li><span class="tag ok">✔</span> Approval workflow</li>
+<li><span class="tag ok">✔</span> WhatsApp notifications</li>
+<li><span class="tag ok">✔</span> Audit logs</li>
+<li><span class="tag ok">✔</span> Priority system</li>
+</ul>
+</section>
+
+<section>
+<h2>🚫 Limitations</h2>
+<ul>
+<li><span class="tag no">✖</span> No real-time updates</li>
+<li><span class="tag no">✖</span> No mobile app</li>
+<li><span class="tag no">✖</span> No email/SMS fallback</li>
+<li><span class="tag no">✖</span> No inventory tracking</li>
+<li><span class="tag no">✖</span> No file/image upload</li>
+<li><span class="tag no">✖</span> No advanced reports</li>
+</ul>
+</section>
+
+<section>
+<h2>🧪 How to Run</h2>
+
+<h4>Backend</h4>
+<code>/htdocs/fleet</code>
+
+<h4>Frontend</h4>
+<code>npm install && npm run dev</code>
+
+<h4>Bot</h4>
+<code>node index.js</code>
+
+<p>Bot runs on: <code>http://localhost:3001</code></p>
+</section>
+
+<section>
+<h2>🔌 API Example</h2>
+<code>
+POST /maintenance/arrival.php
+</code>
+
+<pre>
+{
+  "vehicle_id": 1,
+  "mechanic_id": 2,
+  "issue_title": "Engine issue",
+  "priority": "high"
+}
+</pre>
+</section>
+
+<section>
+<h2>🚀 Future Improvements</h2>
+<ul>
+<li>Real-time updates (WebSocket)</li>
+<li>Mobile app</li>
+<li>Inventory system</li>
+<li>Analytics dashboard</li>
+<li>Retry failed notifications</li>
+</ul>
+</section>
+
+<section>
+<h2>📞 Author</h2>
+<p>
+<strong>Ngoulla Morel</strong><br>
+📞 +237653871607
+</p>
+</section>
+
+</div>
+
+</body>
+</html>
